@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Football Legends</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #07101e;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 25px 18px;
+}
+
+.header {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.header h1 {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.header h1 span {
+    color: #38a4ff;
+}
+
+.header p {
+    color: #8494aa;
+    margin-top: 10px;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.section-title {
+    margin-top: 35px;
+    margin-bottom: 18px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.characters, .teams {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.card, .team {
+    background: #101e31;
+    border: 2px solid #20334c;
+    border-radius: 15px;
+    padding: 18px 12px;
+    text-align: center;
+    min-height: 150px;
+    cursor: pointer;
+}
+
+.card.selected, .team.selected {
+    border-color: #36a4ff;
+    background: #142d48;
+    box-shadow: 0 0 15px #168cff33;
+}
+
+.avatar {
+    width: 65px;
+    height: 65px;
+    background: #203b59;
+    border-radius: 50%;
+    margin: 0 auto 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+    font-weight: bold;
+}
+
+.card h3 {
+    font-size: 17px;
+}
+
+.role {
+    color: #54b4ff;
+    font-size: 11px;
+    margin-top: 7px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.description {
+    color: #91a2b7;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+.continue, .action {
+    width: 100%;
+    height: 53px;
+    margin-top: 20px;
+    border-radius: 12px;
+    background: #258cf0;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.continue:disabled {
+    opacity: 0.4;
+}
+
+.action.secondary {
+    background: #172a40;
+    border: 1px solid #315071;
+}
+
+.action:active, .continue:active {
+    transform: scale(0.98);
+}
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    color: #69baff;
+    font-size: 13px;
+    word-wrap: break-word;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    color: #52647b;
+    font-size: 11px;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.team {
+    min-height: 115px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.blue {
+    color: #38a4ff;
+}
+
+.red {
+    color: #ff6262;
+}
+
+input {
+    width: 100%;
+    padding: 17px;
+    margin-top: 15px;
+    background: #101e31;
+    border: 1px solid #315071;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    text-align: center;
+    outline: none;
+}
+
+.room-code {
+    font-size: 35px;
+    font-weight: 900;
+    letter-spacing: 7px;
+    color: #38a4ff;
+    text-align: center;
+    margin: 25px 0;
+}
+
+.player-slot {
+    background: #101e31;
+    border: 1px solid #20334c;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.player-slot small {
+    color: #91a2b7;
+}
+
+.team-heading {
+    margin-top: 25px;
+    font-weight: bold;
+    font-size: 17px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>FOOTBALL <span>LEGENDS</span></h1>
+    <p id="subtitle">CHOOSE YOUR PLAYER</p>
+</div>
+
+<!-- CHARACTER SCREEN -->
+
+<div class="screen active" id="characterScreen">
+
+    <div class="section-title">Select your character</div>
+
+    <div class="characters">
+
+        <div class="card" onclick="selectCharacter('Atharva',this)">
+            <div class="avatar">A</div>
+            <h3>Atharva</h3>
+            <div class="role">DRIBBLER</div>
+            <div class="description">Exceptional ball control</div>
+        </div>
+
+        <div class="card" onclick="selectCharacter('Soham',this)">
+            <div class="avatar">S</div>
+            <h3>Soham</h3>
+            <div class="role">STRIKER</div>
+            <div class="description">Powerful shooting</div>
+        </div>
+
+        <div class="card" onclick="selectCharacter('Arshraj',this)">
+            <div class="avatar">A</div>
+            <h3>Arshraj</h3>
+            <div class="role">DEFENDER</div>
+            <div class="description">Strong tackling</div>
+        </div>
+
+        <div class="card" onclick="selectCharacter('Dhanish',this)">
+            <div class="avatar">D</div>
+            <h3>Dhanish</h3>
+            <div class="role">MIDFIELDER</div>
+            <div class="description">Excellent passing</div>
+        </div>
+
+    </div>
+
+    <button class="continue" id="continueBtn"
+    onclick="continueGame()" disabled>
+    SELECT A CHARACTER
+    </button>
+
+</div>
+
+<!-- TEAM SCREEN -->
+
+<div class="screen" id="teamScreen">
+
+    <div class="section-title">Choose your team</div>
+
+    <div class="teams">
+
+        <div class="team" onclick="selectTeam('Blue',this)">
+            <span class="blue">BLUE TEAM</span>
+            <small>2 PLAYER SLOTS</small>
+        </div>
+
+        <div class="team" onclick="selectTeam('Red',this)">
+            <span class="red">RED TEAM</span>
+            <small>2 PLAYER SLOTS</small>
+        </div>
+
+    </div>
+
+    <button class="continue" id="teamContinue"
+    onclick="showRoomOptions()" disabled>
+    SELECT A TEAM
+    </button>
+
+    <button class="action secondary" onclick="showScreen('characterScreen','CHOOSE YOUR PLAYER')">
+    BACK
+    </button>
+
+</div>
+
+<!-- ROOM OPTIONS -->
+
+<div class="screen" id="roomScreen">
+
+    <div class="section-title">Multiplayer</div>
+
+    <button class="action" onclick="createRoom()">
+    CREATE ROOM
+    </button>
+
+    <div style="text-align:center;margin-top:25px;color:#8494aa;">
+    OR JOIN A FRIEND
+    </div>
+
+    <input id="roomInput" maxlength="6"
+    inputmode="numeric" placeholder="ENTER ROOM CODE">
+
+    <button class="action secondary" onclick="joinRoom()">
+    JOIN ROOM
+    </button>
+
+    <button class="action secondary" onclick="showScreen('teamScreen','CHOOSE YOUR TEAM')">
+    BACK
+    </button>
+
+</div>
+
+<!-- LOBBY SCREEN -->
+
+<div class="screen" id="lobbyScreen">
+
+    <div class="section-title">YOUR ROOM</div>
+
+    <div class="room-code" id="roomCodeDisplay">------</div>
+
+    <div style="text-align:center;color:#8494aa;">
+    SHARE THIS CODE WITH YOUR FRIENDS
+    </div>
+
+    <div class="team-heading blue">BLUE TEAM</div>
+    <div id="bluePlayers"></div>
+
+    <div class="team-heading red">RED TEAM</div>
+    <div id="redPlayers"></div>
+
+    <button class="action" id="startButton" onclick="startGame()" disabled>
+    WAITING FOR PLAYERS
+    </button>
+
+    <button class="action secondary" onclick="leaveRoom()">
+    LEAVE ROOM
+    </button>
+
+</div>
+
+<div class="message" id="message">CHECKING FIREBASE...</div>
+
+<div class="footer">
+FOOTBALL LEGENDS © 2026
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+
+const message = document.getElementById("message");
+
+const firebaseConfig = {
+    apiKey: "AIzaSyDlQin_FOorc9vsgCgDC2AV-ncAq7I_mJw",
+    authDomain: "futbol-43251.firebaseapp.com",
+    databaseURL: "https://futbol-43251-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "futbol-43251",
+    storageBucket: "futbol-43251.firebasestorage.app",
+    messagingSenderId: "854576003733",
+    appId: "1:854576003733:web:a4902419bad7f89d6f99c"
+};
+
+let auth = null;
+let database = null;
+let currentUser = null;
+let selectedCharacter = null;
+let selectedTeam = null;
+let currentRoom = null;
+let roomListener = null;
+
+async function initializeFirebase() {
+    try {
+        message.innerText = "CONNECTING TO FIREBASE...";
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        auth = firebase.auth();
+        database = firebase.database();
+
+        const result = await auth.signInAnonymously();
+
+        currentUser = result.user;
+
+        message.innerText = "ONLINE: FIREBASE CONNECTED!";
+
+    } catch (error) {
+        message.innerText = "FIREBASE ERROR: " + error.code;
+        console.error(error);
+    }
+}
+
+async function ensureLogin() {
+    if (auth && auth.currentUser) {
+        currentUser = auth.currentUser;
+        return;
+    }
+
+    const result = await auth.signInAnonymously();
+    currentUser = result.user;
+}
+
+function showScreen(screenId, subtitle) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(screenId).classList.add("active");
+    document.getElementById("subtitle").innerText = subtitle;
+}
+
+function selectCharacter(name, element) {
+    selectedCharacter = name;
+
+    document.querySelectorAll(".card").forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+    const btn = document.getElementById("continueBtn");
+    btn.disabled = false;
+    btn.innerText = "CONTINUE";
+
+    message.innerText = name + " selected!";
+}
+
+function continueGame() {
+    if (!selectedCharacter) return;
+
+    showScreen("teamScreen", "CHOOSE YOUR TEAM");
+    message.innerText = "Choose Blue or Red.";
+}
+
+function selectTeam(team, element) {
+    selectedTeam = team;
+
+    document.querySelectorAll(".team").forEach(card => {
+        card.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+    const btn = document.getElementById("teamContinue");
+    btn.disabled = false;
+    btn.innerText = "CONTINUE";
+
+    message.innerText = team + " Team selected!";
+}
+
+function showRoomOptions() {
+    if (!selectedTeam) return;
+
+    showScreen("roomScreen", "MULTIPLAYER");
+    message.innerText = "Create a room or join a friend.";
+}
+
+function generateCode() {
+    return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+async function createRoom() {
+    try {
+        await ensureLogin();
+
+        message.innerText = "CREATING ROOM...";
+
+        let created = false;
+        let code;
+
+        for (let i = 0; i < 10; i++) {
+            code = generateCode();
+
+            const roomRef = database.ref("rooms/" + code);
+
+            const result = await roomRef.transaction(room => {
+                if (room === null) {
+                    return {
+                        hostUid: currentUser.uid,
+                        status: "waiting",
+                        createdAt: firebase.database.ServerValue.TIMESTAMP,
+                        players: {
+                            [currentUser.uid]: {
+                                name: selectedCharacter,
+                                team: selectedTeam
+                            }
+                        }
+                    };
+                }
+
+                return;
+            });
+
+            if (result.committed) {
+                created = true;
+                break;
+            }
+        }
+
+        if (!created) throw new Error("Could not generate a room.");
+
+        currentRoom = code;
+        openLobby();
+
+    } catch (error) {
+        message.innerText = "ERROR: " + error.code;
+        console.error(error);
+    }
+}
+
+async function joinRoom() {
+    try {
+        await ensureLogin();
+
+        const code = document.getElementById("roomInput").value.trim();
+
+        if (!/^\d{6}$/.test(code)) {
+            message.innerText = "ENTER A VALID 6-DIGIT CODE.";
+            return;
+        }
+
+        message.innerText = "JOINING ROOM...";
+
+        const roomRef = database.ref("rooms/" + code);
+
+        const result = await roomRef.transaction(room => {
+            if (!room || room.status !== "waiting") return;
+
+            if (room.players && room.players[currentUser.uid]) return;
+
+            const players = room.players || {};
+            const playerList = Object.values(players);
+
+            if (playerList.length >= 4) return;
+
+            if (playerList.some(player => player.name === selectedCharacter)) return;
+
+            const teamCount = playerList.filter(player =>
+                player.team === selectedTeam
+            ).length;
+
+            if (teamCount >= 2) return;
+
+            players[currentUser.uid] = {
+                name: selectedCharacter,
+                team: selectedTeam
+            };
+
+            room.players = players;
+            return room;
+        });
+
+        if (!result.committed) {
+            throw new Error("Room full, unavailable, or character already taken.");
+        }
+
+        currentRoom = code;
+        openLobby();
+
+    } catch (error) {
+        message.innerText = "ERROR: " + (error.code || error.message);
+        console.error(error);
+    }
+}
+
+function openLobby() {
+    showScreen("lobbyScreen", "ROOM LOBBY");
+
+    document.getElementById("roomCodeDisplay").innerText = currentRoom;
+
+    if (roomListener) roomListener.off();
+
+    roomListener = database.ref("rooms/" + currentRoom);
+
+    roomListener.on("value", snapshot => {
+        const room = snapshot.val();
+
+        if (!room) {
+            message.innerText = "ROOM NO LONGER EXISTS.";
+            return;
+        }
+
+        const players = room.players || {};
+        const playerList = Object.values(players);
+
+        const blue = playerList.filter(p => p.team === "Blue");
+        const red = playerList.filter(p => p.team === "Red");
+
+        renderPlayers("bluePlayers", blue);
+        renderPlayers("redPlayers", red);
+
+        const startButton = document.getElementById("startButton");
+
+        if (playerList.length === 4 && blue.length === 2 && red.length === 2) {
+            startButton.disabled = false;
+            startButton.innerText = "START GAME";
+        } else {
+            startButton.disabled = true;
+            startButton.innerText = "WAITING FOR PLAYERS (" + playerList.length + "/4)";
+        }
+
+        message.innerText = "ROOM CONNECTED";
+    }, error => {
+        message.innerText = "ROOM ERROR: " + error.code;
+    });
+}
+
+function renderPlayers(containerId, players) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = "";
+
+    for (let i = 0; i < 2; i++) {
+        const player = players[i];
+
+        const slot = document.createElement("div");
+        slot.className = "player-slot";
+
+        const name = document.createElement("span");
+        name.textContent = player ? player.name : "Waiting for player...";
+
+        const status = document.createElement("small");
+        status.textContent = player ? "CONNECTED" : "EMPTY SLOT";
+
+        slot.appendChild(name);
+        slot.appendChild(status);
+        container.appendChild(slot);
+    }
+}
+
+async function startGame() {
+    if (!currentRoom) return;
+
+    try {
+        const roomRef = database.ref("rooms/" + currentRoom);
+
+        const result = await roomRef.transaction(room => {
+            if (!room || !room.players) return;
+
+            const players = Object.values(room.players);
+            const blue = players.filter(p => p.team === "Blue");
+            const red = players.filter(p => p.team === "Red");
+
+            if (players.length !== 4 || blue.length !== 2 || red.length !== 2) return;
+
+            room.status = "playing";
+            return room;
+        });
+
+        if (!result.committed) {
+            message.innerText = "NOT ENOUGH PLAYERS.";
+            return;
+        }
+
+        message.innerText = "GAME STARTING...";
+
+    } catch (error) {
+        message.innerText = "ERROR: " + error.message;
+    }
+}
+
+async function leaveRoom() {
+    if (!currentRoom || !currentUser) return;
+
+    if (roomListener) {
+        roomListener.off();
+        roomListener = null;
+    }
+
+    try {
+        await database.ref("rooms/" + currentRoom + "/players/" + currentUser.uid).remove();
+    } catch (error) {
+        message.innerText = "ERROR LEAVING ROOM: " + error.message;
+    }
+
+    currentRoom = null;
+
+    showScreen("roomScreen", "MULTIPLAYER");
+    message.innerText = "YOU LEFT THE ROOM.";
+}
+
+initializeFirebase();
+</script>
+
+</body>
+</html>
